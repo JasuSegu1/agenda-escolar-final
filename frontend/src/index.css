@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-color: #F3E8FF;
+    color: #4B5563;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
