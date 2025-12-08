@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(bodyParser.json());
 
-// --- 1. CONFIGURACIÓN DE BASE DE DATOS (Lo que ya funcionaba) ---
+// --- 1. CONFIGURACIÓN DE BASE DE DATOS ---
 async function inicializarBD() {
     try {
         await db.query(`CREATE TABLE IF NOT EXISTS usuarios (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(100), email VARCHAR(100) UNIQUE, password VARCHAR(100), rol VARCHAR(20))`);
@@ -23,7 +23,7 @@ async function inicializarBD() {
 }
 inicializarBD();
 
-// --- 2. RUTAS DE LOGIN (¡Lo que faltaba!) ---
+// --- 2. RUTAS DE LOGIN Y TAREAS (Todo junto) ---
 
 // Ruta para Iniciar Sesión
 app.post('/api/login', async (req, res) => {
@@ -44,21 +44,22 @@ app.post('/api/login', async (req, res) => {
 app.get('/api/tareas', async (req, res) => {
     const { usuario_id } = req.query;
     try {
-        const [tareas] = await db.query('SELECT * FROM tareas WHERE usuario_id = ?', [usuario_id]);
+        // Asumiendo que quieres ver tareas pendientes
+        const [tareas] = await db.query('SELECT * FROM tareas WHERE usuario_id = ? AND estatus = "pendiente"', [usuario_id]);
         res.json(tareas);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
-// Ruta para Crear Tarea
+});
+
+// Ruta para Crear Tarea (con fix de estatus)
 app.post('/api/tareas', async (req, res) => {
     const { usuario_id, titulo, descripcion, fecha, tipo, estatus } = req.body;
     
-    // --- CAMBIO IMPORTANTE AQUÍ ---
     // Si estatus viene vacío o nulo, le ponemos 'pendiente' por defecto
     const estatusFinal = estatus || 'pendiente'; 
 
     try {
-        // Nota: En la lista de abajo (el array) usamos estatusFinal
         await db.query('INSERT INTO tareas (usuario_id, titulo, descripcion, fecha, tipo, estatus) VALUES (?, ?, ?, ?, ?, ?)', 
         [usuario_id, titulo, descripcion, fecha, tipo, estatusFinal]);
         
@@ -67,6 +68,7 @@ app.post('/api/tareas', async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
+
 // Ruta para Borrar Tarea
 app.delete('/api/tareas/:id', async (req, res) => {
     try {
@@ -77,4 +79,5 @@ app.delete('/api/tareas/:id', async (req, res) => {
     }
 });
 
+// --- EL ESCUCHA (¡Esta línea es vital y casi siempre se pierde!) ---
 app.listen(PORT, () => console.log(`Servidor listo en puerto ${PORT}`));
