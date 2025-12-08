@@ -19,7 +19,7 @@ const Recordatorios = ({ usuario }) => {
 
     const cargarRecordatorios = async () => {
         try {
-            const res = await axios.get(`http://localhost:3000/api/recordatorios?userId=${usuario.id}`);
+            const res = await axios.get(`https://agenda-escolar-final.onrender.com/api/recordatorios?userId=${usuario.id}`);
             setRecordatorios(res.data);
         } catch (error) { console.error("Error al cargar:", error); }
     };
@@ -48,7 +48,7 @@ const Recordatorios = ({ usuario }) => {
         try {
             if (modoEdicion) {
                 // UPDATE (PUT)
-                await axios.put(`http://localhost:3000/api/recordatorios/${idEditar}`, {
+                await axios.put(`https://agenda-escolar-final.onrender.com/api/recordatorios/${idEditar}`, {
                     mensaje,
                     fecha_hora: fechaHora
                 });
@@ -56,7 +56,7 @@ const Recordatorios = ({ usuario }) => {
                 setIdEditar(null);
             } else {
                 // CREATE (POST)
-                await axios.post('http://localhost:3000/api/recordatorios', {
+                await axios.post('https://agenda-escolar-final.onrender.com/api/recordatorios', {
                     mensaje,
                     fecha_hora: fechaHora,
                     usuario_id: usuario.id
@@ -71,7 +71,7 @@ const Recordatorios = ({ usuario }) => {
     const eliminar = async (id) => {
         if (window.confirm('¿Eliminar este recordatorio?')) {
             try {
-                await axios.delete(`http://localhost:3000/api/recordatorios/${id}`);
+                await axios.delete(`https://agenda-escolar-final.onrender.com/api/recordatorios/${id}`);
                 cargarRecordatorios();
             } catch (error) { console.error(error); }
         }

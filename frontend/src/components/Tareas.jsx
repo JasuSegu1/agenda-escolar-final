@@ -27,7 +27,7 @@ const Tareas = ({ usuario }) => {
     const cargarTareas = async () => {
         try {
             // Enviamos ID y Rol para el filtro inteligente
-            const respuesta = await axios.get(`http://localhost:3000/api/tareas?userId=${usuario.id}&userRol=${usuario.rol}`);
+            const respuesta = await axios.get(`https://agenda-escolar-final.onrender.com/api/tareas?userId=${usuario.id}&userRol=${usuario.rol}`);
             setTareas(respuesta.data);
         } catch (error) {
             console.error('Error cargando tareas:', error);
@@ -70,7 +70,7 @@ const Tareas = ({ usuario }) => {
         try {
             if (modoEdicion) {
                 // --- ACTUALIZAR (PUT) ---
-                await axios.put(`http://localhost:3000/api/tareas/${idEditar}`, {
+                await axios.put(`https://agenda-escolar-final.onrender.com/api/tareas/${idEditar}`, {
                     ...formulario,
                     tipo: tipoFinal
                 });
@@ -79,7 +79,7 @@ const Tareas = ({ usuario }) => {
                 setIdEditar(null);
             } else {
                 // --- CREAR (POST) ---
-                await axios.post('http://localhost:3000/api/tareas', {
+                await axios.post('https://agenda-escolar-final.onrender.com/api/tareas', {
                     ...formulario,
                     usuario_id: usuario.id,
                     tipo: tipoFinal
@@ -98,7 +98,7 @@ const Tareas = ({ usuario }) => {
         const nuevoEstatus = estatusActual === 'pendiente' ? 'completada' : 'pendiente';
         try {
             // Aquí solo mandamos estatus, el backend sabrá que es un check rápido
-            await axios.put(`http://localhost:3000/api/tareas/${id}`, { estatus: nuevoEstatus });
+            await axios.put(`https://agenda-escolar-final.onrender.com/api/tareas/${id}`, { estatus: nuevoEstatus });
             cargarTareas();
         } catch (error) {
             console.error('Error actualizando tarea:', error);
@@ -108,7 +108,7 @@ const Tareas = ({ usuario }) => {
     const eliminarTarea = async (id) => {
         if (window.confirm('¿Seguro que quieres eliminar esta actividad?')) {
             try {
-                await axios.delete(`http://localhost:3000/api/tareas/${id}`);
+                await axios.delete(`https://agenda-escolar-final.onrender.com/api/tareas/${id}`);
                 cargarTareas();
             } catch (error) {
                 console.error('Error eliminando tarea:', error);

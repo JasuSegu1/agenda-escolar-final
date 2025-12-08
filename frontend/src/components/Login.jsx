@@ -10,7 +10,7 @@ const Login = ({ alIngresar }) => {
     const manejarLogin = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:3000/api/login', { email, password });
+            const res = await axios.post('https://agenda-escolar-final.onrender.com/api/login', { email, password });
             if (res.data.success) {
                 // Si es correcto, avisamos a App.jsx que ya entramos
                 alIngresar(res.data.user);

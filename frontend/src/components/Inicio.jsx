@@ -24,11 +24,11 @@ const Inicio = ({ usuario }) => {
     const cargarDatosDashboard = async () => {
         try {
             // 1. Pedimos TAREAS (enviando ID y Rol)
-            const resTareas = await axios.get(`http://localhost:3000/api/tareas?userId=${usuario.id}&userRol=${usuario.rol}`);
+            const resTareas = await axios.get(`resplendent-cheesecake-ac54c7.netlify.app/api/tareas?userId=${usuario.id}&userRol=${usuario.rol}`);
             const tareas = resTareas.data;
 
             // 2. Pedimos RECORDATORIOS (¡AHORA SÍ enviando el userId!)
-            const resRec = await axios.get(`http://localhost:3000/api/recordatorios?userId=${usuario.id}`);
+            const resRec = await axios.get(`resplendent-cheesecake-ac54c7.netlify.app/api/recordatorios?userId=${usuario.id}`);
             const recordatorios = resRec.data;
 
             // 3. Filtramos y calculamos

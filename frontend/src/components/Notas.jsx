@@ -28,7 +28,7 @@ const Notas = ({ usuario }) => {
 
     const cargarNotas = async () => {
         try {
-            const res = await axios.get(`http://localhost:3000/api/notas?userId=${usuario.id}`);
+            const res = await axios.get(`https://agenda-escolar-final.onrender.com/api/notas?userId=${usuario.id}`);
             setNotas(res.data);
         } catch (error) { console.error(error); }
     };
@@ -57,14 +57,14 @@ const Notas = ({ usuario }) => {
         try {
             if (modoEdicion) {
                 // UPDATE (PUT)
-                await axios.put(`http://localhost:3000/api/notas/${idEditar}`, {
+                await axios.put(`https://agenda-escolar-final.onrender.com/api/notas/${idEditar}`, {
                     ...formulario
                 });
                 setModoEdicion(false);
                 setIdEditar(null);
             } else {
                 // CREATE (POST)
-                await axios.post('http://localhost:3000/api/notas', {
+                await axios.post('https://agenda-escolar-final.onrender.com/api/notas', {
                     ...formulario,
                     usuario_id: usuario.id
                 });
@@ -77,7 +77,7 @@ const Notas = ({ usuario }) => {
     const eliminarNota = async (id) => {
         if (window.confirm('¿Borrar esta nota?')) {
             try {
-                await axios.delete(`http://localhost:3000/api/notas/${id}`);
+                await axios.delete(`https://agenda-escolar-final.onrender.com/api/notas/${id}`);
                 cargarNotas();
             } catch (error) { console.error(error); }
         }
