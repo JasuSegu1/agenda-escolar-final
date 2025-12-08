@@ -49,19 +49,24 @@ app.get('/api/tareas', async (req, res) => {
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
-});
-
 // Ruta para Crear Tarea
 app.post('/api/tareas', async (req, res) => {
     const { usuario_id, titulo, descripcion, fecha, tipo, estatus } = req.body;
+    
+    // --- CAMBIO IMPORTANTE AQUÍ ---
+    // Si estatus viene vacío o nulo, le ponemos 'pendiente' por defecto
+    const estatusFinal = estatus || 'pendiente'; 
+
     try {
-        await db.query('INSERT INTO tareas (usuario_id, titulo, descripcion, fecha, tipo, estatus) VALUES (?, ?, ?, ?, ?, ?)', [usuario_id, titulo, descripcion, fecha, tipo, estatus]);
+        // Nota: En la lista de abajo (el array) usamos estatusFinal
+        await db.query('INSERT INTO tareas (usuario_id, titulo, descripcion, fecha, tipo, estatus) VALUES (?, ?, ?, ?, ?, ?)', 
+        [usuario_id, titulo, descripcion, fecha, tipo, estatusFinal]);
+        
         res.json({ success: true });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 });
-
 // Ruta para Borrar Tarea
 app.delete('/api/tareas/:id', async (req, res) => {
     try {
