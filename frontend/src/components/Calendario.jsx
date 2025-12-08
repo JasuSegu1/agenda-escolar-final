@@ -26,15 +26,15 @@ const Calendario = ({ usuario }) => {
 
     useEffect(() => {
         cargarDatos();
-    }, [usuario]); // Recargar si cambia el usuario
+  }, [usuario]); // Recargar si cambia el usuario
 
     const cargarDatos = async () => {
         try {
-            // 1. Cargar Tareas
-            const resTareas = await axios.get(`http://localhost:3000/api/tareas?userId=${usuario.id}&userRol=${usuario.rol}`);
+            // 1. Cargar Tareas (CORREGIDO: URL Render y usuario_id)
+            const resTareas = await axios.get(`https://agenda-escolar-final.onrender.com/api/tareas?usuario_id=${usuario.id}&userRol=${usuario.rol}`);
 
-            // 2. Cargar Recordatorios
-            const resRec = await axios.get(`http://localhost:3000/api/recordatorios?usuario_id=${usuario.id}`);
+            // 2. Cargar Recordatorios (CORREGIDO: URL Render)
+            const resRec = await axios.get(`https://agenda-escolar-final.onrender.com/api/recordatorios?usuario_id=${usuario.id}`);
 
             setEventos({
                 tareas: resTareas.data,

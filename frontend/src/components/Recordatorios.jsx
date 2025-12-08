@@ -19,6 +19,7 @@ const Recordatorios = ({ usuario }) => {
 
     const cargarRecordatorios = async () => {
         try {
+            // CORREGIDO: Usamos usuario_id
             const res = await axios.get(`https://agenda-escolar-final.onrender.com/api/recordatorios?usuario_id=${usuario.id}`);
             setRecordatorios(res.data);
         } catch (error) { console.error("Error al cargar:", error); }
@@ -55,7 +56,7 @@ const Recordatorios = ({ usuario }) => {
                 setModoEdicion(false);
                 setIdEditar(null);
             } else {
-                // CREATE (POST)
+                // CREATE (POST) - CORREGIDO: Enviamos usuario_id
                 await axios.post('https://agenda-escolar-final.onrender.com/api/recordatorios', {
                     mensaje,
                     fecha_hora: fechaHora,
