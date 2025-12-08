@@ -40,12 +40,12 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// Ruta para Obtener Tareas
+// Ruta para Obtener Tareas (FINALMENTE CORREGIDA)
 app.get('/api/tareas', async (req, res) => {
     const { usuario_id } = req.query;
     try {
-        // Asumiendo que quieres ver tareas pendientes
-        const [tareas] = await db.query('SELECT * FROM tareas WHERE usuario_id = ? AND estatus = "pendiente"', [usuario_id]);
+        // Traeremos TODAS las tareas que el usuario haya creado
+        const [tareas] = await db.query('SELECT * FROM tareas WHERE usuario_id = ?', [usuario_id]);
         res.json(tareas);
     } catch (error) {
         res.status(500).json({ error: error.message });
