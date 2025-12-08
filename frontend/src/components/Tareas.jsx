@@ -27,7 +27,7 @@ const Tareas = ({ usuario }) => {
     const cargarTareas = async () => {
         try {
             // Enviamos ID y Rol para el filtro inteligente
-            const respuesta = await axios.get(`https://agenda-escolar-final.onrender.com/api/tareas?userId=${usuario.id}&userRol=${usuario.rol}`);
+            const respuesta = await axios.get(`https://agenda-escolar-final.onrender.com/api/tareas?usuario_id=${usuario.id}&userRol=${usuario.rol}`);
             setTareas(respuesta.data);
         } catch (error) {
             console.error('Error cargando tareas:', error);

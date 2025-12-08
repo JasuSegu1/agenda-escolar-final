@@ -28,7 +28,7 @@ const Notas = ({ usuario }) => {
 
     const cargarNotas = async () => {
         try {
-            const res = await axios.get(`https://agenda-escolar-final.onrender.com/api/notas?userId=${usuario.id}`);
+            const res = await axios.get(`https://agenda-escolar-final.onrender.com/api/notas?usuario_id=${usuario.id}`);
             setNotas(res.data);
         } catch (error) { console.error(error); }
     };
