@@ -9,23 +9,23 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(bodyParser.json());
 
-// --- 1. CONFIGURACIÓN DE BASE DE DATOS ---
+// --- 1. BASE DE DATOS ---
 async function inicializarBD() {
     try {
         await db.query(`CREATE TABLE IF NOT EXISTS usuarios (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(100), email VARCHAR(100) UNIQUE, password VARCHAR(100), rol VARCHAR(20))`);
         await db.query(`CREATE TABLE IF NOT EXISTS tareas (id INT AUTO_INCREMENT PRIMARY KEY, usuario_id INT, titulo VARCHAR(100), descripcion TEXT, fecha DATE, tipo VARCHAR(20), estatus VARCHAR(20), FOREIGN KEY (usuario_id) REFERENCES usuarios(id))`);
         await db.query(`CREATE TABLE IF NOT EXISTS notas (id INT AUTO_INCREMENT PRIMARY KEY, usuario_id INT, titulo VARCHAR(100), contenido TEXT, color_fondo VARCHAR(20), FOREIGN KEY (usuario_id) REFERENCES usuarios(id))`);
         await db.query(`INSERT IGNORE INTO usuarios (id, nombre, email, password, rol) VALUES (1, 'Profesor Demo', 'profesor@demo.com', '123456', 'docente')`);
-        console.log("¡Tablas verificadas/creadas correctamente!");
+        console.log("¡Tablas verificadas correctamente!");
     } catch (error) {
         console.error("Error BD:", error);
     }
 }
 inicializarBD();
 
-// --- 2. RUTAS DE LOGIN Y TAREAS (Todo junto) ---
+// --- 2. RUTAS (LOGIN Y TAREAS) ---
 
-// Ruta para Iniciar Sesión
+// LOGIN
 app.post('/api/login', async (req, res) => {
     const { email, password } = req.body;
     try {
@@ -40,11 +40,11 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// Ruta para Obtener Tareas (FINALMENTE CORREGIDA)
+// OBTENER TAREAS (¡FIX FINAL: SIN FILTRO DE ESTATUS!)
 app.get('/api/tareas', async (req, res) => {
     const { usuario_id } = req.query;
     try {
-        // Traeremos TODAS las tareas que el usuario haya creado
+        // Trae TODAS las tareas del usuario, sin importar si dicen 'pendiente' o NULL
         const [tareas] = await db.query('SELECT * FROM tareas WHERE usuario_id = ?', [usuario_id]);
         res.json(tareas);
     } catch (error) {
@@ -52,24 +52,22 @@ app.get('/api/tareas', async (req, res) => {
     }
 });
 
-// Ruta para Crear Tarea (con fix de estatus)
+// CREAR TAREA (¡FIX: ESTATUS PENDIENTE AUTOMÁTICO!)
 app.post('/api/tareas', async (req, res) => {
     const { usuario_id, titulo, descripcion, fecha, tipo, estatus } = req.body;
-    
-    // Si estatus viene vacío o nulo, le ponemos 'pendiente' por defecto
+    // Si no mandan estatus, ponemos 'pendiente'
     const estatusFinal = estatus || 'pendiente'; 
 
     try {
         await db.query('INSERT INTO tareas (usuario_id, titulo, descripcion, fecha, tipo, estatus) VALUES (?, ?, ?, ?, ?, ?)', 
         [usuario_id, titulo, descripcion, fecha, tipo, estatusFinal]);
-        
         res.json({ success: true });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 });
 
-// Ruta para Borrar Tarea
+// BORRAR TAREA
 app.delete('/api/tareas/:id', async (req, res) => {
     try {
         await db.query('DELETE FROM tareas WHERE id = ?', [req.params.id]);
@@ -79,5 +77,4 @@ app.delete('/api/tareas/:id', async (req, res) => {
     }
 });
 
-// --- EL ESCUCHA (¡Esta línea es vital y casi siempre se pierde!) ---
 app.listen(PORT, () => console.log(`Servidor listo en puerto ${PORT}`));
