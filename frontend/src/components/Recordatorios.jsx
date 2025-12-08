@@ -19,7 +19,7 @@ const Recordatorios = ({ usuario }) => {
 
     const cargarRecordatorios = async () => {
         try {
-            const res = await axios.get(`https://agenda-escolar-final.onrender.com/api/recordatorios?userId=${usuario.id}`);
+            const res = await axios.get(`https://agenda-escolar-final.onrender.com/api/recordatorios?usuario_id=${usuario.id}`);
             setRecordatorios(res.data);
         } catch (error) { console.error("Error al cargar:", error); }
     };

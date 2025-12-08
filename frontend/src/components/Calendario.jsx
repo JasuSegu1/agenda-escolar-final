@@ -34,7 +34,7 @@ const Calendario = ({ usuario }) => {
             const resTareas = await axios.get(`http://localhost:3000/api/tareas?userId=${usuario.id}&userRol=${usuario.rol}`);
 
             // 2. Cargar Recordatorios
-            const resRec = await axios.get(`http://localhost:3000/api/recordatorios?userId=${usuario.id}`);
+            const resRec = await axios.get(`http://localhost:3000/api/recordatorios?usuario_id=${usuario.id}`);
 
             setEventos({
                 tareas: resTareas.data,
